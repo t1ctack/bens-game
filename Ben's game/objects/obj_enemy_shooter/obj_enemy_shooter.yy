@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_enemy_shooter",
-    "path":"sprites/spr_enemy_shooter/spr_enemy_shooter.yy",
+    "name":"spr_enemy_shooter_parado_s",
+    "path":"sprites/spr_enemy_shooter_parado_s/spr_enemy_shooter_parado_s.yy",
   },
   "spriteMaskId":null,
   "visible":true,

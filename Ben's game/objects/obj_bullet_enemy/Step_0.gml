@@ -15,8 +15,10 @@ if (speed == 0 && velocidade_original > 0) {
     speed = velocidade_original;
 }
 
-if (global.pausado) exit;
+// faço o sprite olhar para onde estou indo
+image_angle = direction;
 
+// movo a bala
 x += lengthdir_x(speed, direction);
 y += lengthdir_y(speed, direction);
 
