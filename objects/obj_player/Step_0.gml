@@ -1,10 +1,10 @@
-// ==========================
+// ================================================================
 // SISTEMA DE MORTE (PRIORIDADE MÁXIMA)
-// ==========================
+// Quando morto = true, só processa cliques nos botões e para tudo
+// ================================================================
 
 if (morto) {
 
-    // clique para reiniciar ou sair
     if (mouse_check_button_pressed(mb_left)) {
 
         var mx = device_mouse_x_to_gui(0);
@@ -13,21 +13,25 @@ if (morto) {
         var gui_w = display_get_gui_width();
         var gui_h = display_get_gui_height();
 
-        // REINICIAR
-        if (point_in_rectangle(mx, my, gui_w/2 - 100, gui_h/2 + 20, gui_w/2 + 100, gui_h/2 + 60)) {
+        // Tamanho do painel (deve bater com o Draw_64)
+        var painel_h = 300;
+        var painel_y = gui_h / 2 - painel_h / 2;
+
+        // REINICIAR — hitbox sincronizada com o botão no Draw_64
+        if (point_in_rectangle(mx, my, gui_w/2 - 110, painel_y + 120, gui_w/2 + 110, painel_y + 160)) {
             global.pausado = false;
             room_restart();
         }
 
-        // SAIR
-        if (point_in_rectangle(mx, my, gui_w/2 - 100, gui_h/2 + 80, gui_w/2 + 100, gui_h/2 + 120)) {
+        // SAIR — hitbox sincronizada com o botão no Draw_64
+        if (point_in_rectangle(mx, my, gui_w/2 - 110, painel_y + 175, gui_w/2 + 110, painel_y + 215)) {
             global.no_menu = true;
             global.pausado = false;
             room_goto(rm_menu);
         }
     }
 
-    exit; // PARA TODO O RESTO DO CÓDIGO
+    exit; // para todo o resto do código enquanto morto
 }
 
 
@@ -310,3 +314,4 @@ if (tempo_velocidade > 0) {
 if (efeito_dano > 0) {
     efeito_dano--;
 }
+
